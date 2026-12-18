@@ -1,0 +1,267 @@
+/* The set, characters and scenery respond at different depths. */
+.stage {
+  position: absolute;
+  inset: 0 0 0 29%;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  container-type: size;
+  animation: unveil .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.stage > * {
+  position: absolute;
+  transform: translate3d(calc(var(--x, 0) * var(--depth, -6px)), calc(var(--y, 0) * var(--depth, -6px) * .6), 0);
+  transition: transform .58s cubic-bezier(.12,.6,.15,1);
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--back), #101c2bde 15%, #101c2b94 23%, transparent 43%),
+              linear-gradient(0deg, #070c16af, transparent 24%);
+}
+.set { inset: -3%; }
+.set > img { object-fit: cover; }
+@keyframes unveil {
+  from { clip-path: inset(0 0 0 98%); opacity: .5; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+
+/* The first two acts use actual walk cycles from the games' sprite atlases. */
+.stage[data-scene=bokushu] .set > img { object-position: 43% 35%; }
+.inkpot {
+  --depth: -14px;
+  height: 58%;
+  width: 30%;
+  right: 3%;
+  bottom: 19%;
+  background: url("/bokushu/assets/img/base-enemy.webp") no-repeat center bottom / contain;
+  filter: drop-shadow(0 8px 6px #240e0790);
+}
+.walk, .spirit {
+  --depth: -23px;
+  left: 41%;
+  bottom: 12%;
+  height: 50%;
+  aspect-ratio: 139/230;
+  animation: entrance 1.35s cubic-bezier(.35,.3,.48,.98);
+}
+.walk::before, .spirit::before {
+  content: "";
+  position: absolute;
+  inset: 95% -15% -6%;
+  background: radial-gradient(ellipse, #130c0bec, transparent 67%);
+}
+.stray {
+  position: absolute;
+  inset: 0;
+  background: url("/bokushu/assets/img/s-neko.webp") left top / 879.14% 100% no-repeat;
+  filter: drop-shadow(-3px 5px 3px #290e0b63);
+  animation: step .48s steps(1) 3;
+}
+@keyframes entrance { from { translate: -19cqw 0; } to { translate: 0; } }
+/* Atlas origin of the three walk frames, skipping the 4px gutters. */
+@keyframes step {
+  0%, 100% { background-position-x: 13.2%; }
+  25%, 75% { background-position-x: 26.315%; }
+  50% { background-position-x: 39.61%; }
+}
+.torii {
+  --depth: -12px;
+  height: 61%;
+  width: 36%;
+  right: 7%;
+  bottom: 22%;
+  background: url("/kageeshi/assets/img/g-torii.webp") no-repeat center bottom / contain;
+  filter: drop-shadow(0 7px 6px #15062290);
+}
+.spirit { height: 76%; left: 24%; bottom: 8%; aspect-ratio: 1; }
+.spirit::before { inset: 94% 8% -2%; }
+.thunderCat {
+  position: absolute;
+  inset: 0;
+  background: url("/kageeshi/assets/img/f-gold.beast.webp") left top / 800% 100% no-repeat;
+  filter: drop-shadow(1px 2px 0 #ffd376) drop-shadow(0 0 10px #ffb11f98);
+  animation: trot .48s steps(1) 3;
+}
+@keyframes trot {
+  0%, 100% { background-position-x: 14.2857%; }
+  25%, 75% { background-position-x: 28.5714%; }
+  50% { background-position-x: 42.8571%; }
+}
+.lantern {
+  --depth: -31px;
+  top: -4%;
+  height: 39%;
+  width: 22%;
+  right: -2%;
+  background: url("/kageeshi/assets/img/prop-shrine-lantern.webp") no-repeat center / contain;
+  filter: drop-shadow(0 10px 17px #ee632568);
+  transform-origin: 50% 0;
+  animation: swing 4s ease-in-out alternate infinite;
+}
+@keyframes swing { from { rotate: -6deg; } to { rotate: 5deg; } }
+.embers {
+  --depth: -28px;
+  inset: 0;
+  color: #ffe5a5;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: flicker 5.5s ease-in-out alternate infinite;
+}
+.embers::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  box-shadow: 33cqw 40cqh, 75cqw 18cqh 1px, 65cqw 47cqh, 77cqw 35cqh 2px,
+              84cqw 70cqh, 42cqw 77cqh 1px, 93cqw 45cqh, 50cqw 39cqh 2px,
+              37cqw 58cqh 2px, 70cqw 77cqh, 54cqw 62cqh 1px, 85cqw 55cqh;
+}
+@keyframes flicker {
+  0% { translate: 0 18px; opacity: .3; }
+  45% { translate: 12px 0; opacity: .95; }
+  100% { translate: -9px -35px; opacity: .45; }
+}
+
+/* The record sweeps past a rainy rooftop. */
+.stage[data-scene=chill] .set { scale: -1 1; }
+.stage:is([data-scene=chill], [data-scene=portfolio1]) img { image-rendering: pixelated; }
+.rain {
+  --depth: -24px;
+  inset: -10%;
+  background-image: repeating-linear-gradient(113deg, #af8ec433 0 1px, transparent 1px 18px),
+                    repeating-linear-gradient(116deg, #ae99ff56 0 1px, transparent 1px 80px);
+  mask-image: repeating-linear-gradient(84deg, #0003, #000 15px, transparent 24px, #000 83px);
+  animation: drizzle 1s linear infinite;
+}
+@keyframes drizzle { to { background-position: 0 92px, 0 182px; } }
+.record, .dial {
+  --depth: -24px;
+  bottom: -27%;
+  right: -9%;
+  height: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 2px #f2beffae, 0 6px 16px #130c2c98;
+}
+.record {
+  background: radial-gradient(circle, #190422 0 2%, #db6683 2.5% 20%, transparent 20.5%),
+              repeating-radial-gradient(circle, transparent 0 2px, #ecceff19 3px 4px),
+              conic-gradient(#0d0d1e, #523963 14%, #0a0c1e 23%, #12061b 60%, #543e87 74%, #100717 82%, #0d0d1e);
+  animation: spin 11s linear infinite;
+}
+@keyframes spin { to { rotate: 360deg; } }
+.stage[data-scene=kawaii] .set { inset: -4% -4% -15%; }
+.stage[data-scene=kawaii] .set img { object-position: 70% 30%; }
+.stars { --depth: -28px; inset: 0; }
+.stars i {
+  position: absolute;
+  width: 8%;
+  aspect-ratio: 1;
+  background: linear-gradient(130deg, #fffabc, #ffc600);
+  clip-path: polygon(50% 0,64% 32%,98% 34%,72% 61%,79% 94%,50% 77%,22% 94%,26% 60%,1% 34%,36% 32%);
+  animation: float 2.8s ease-in-out alternate infinite;
+}
+.stars i:nth-child(1) { left: 30%; top: 24%; }
+.stars i:nth-child(2) { left: 36%; top: 60%; width: 5%; animation-delay: -1s; }
+.stars i:nth-child(3) { left: 80%; top: 41%; animation-delay: -2s; }
+.stars i:nth-child(4) { left: 68%; top: 75%; width: 4%; animation-delay: -3s; }
+.stars i:nth-child(5) { left: 88%; top: 63%; width: 5%; animation-delay: -4s; }
+.stars i:nth-child(6) { left: 91%; top: 17%; width: 4%; animation-delay: -1.5s; }
+.stars i:nth-child(even) { background: linear-gradient(160deg, #ffb8d7, #d928bc); }
+@keyframes float { from { translate: 0 8px; rotate: 26deg; } to { translate: 0 -7px; rotate: -12deg; } }
+
+/* A notebook, a tactical map, a timer and a room for conversation. */
+.stage[data-scene=wiki] { background: radial-gradient(ellipse at 70% 35%, #70553e, transparent 75%); }
+.stage[data-scene=wiki] .set {
+  --depth: -14px;
+  inset: 15% 24% 12% 16%;
+  transform: perspective(1400px) rotateY(calc(-20deg + var(--x,0) * 7deg)) rotateX(12deg) rotateZ(-6deg);
+  border: 6px double #bd975c;
+  box-shadow: 3px 4px #715331, 4px 8px #e6d6b2, 2px 32px 26px #1209057d;
+}
+.stage[data-scene=wiki] .set img { object-position: 30% center; }
+.leaf {
+  --depth: -29px;
+  inset: 7% -6% 20% 75%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(90deg, #fcdfae42 0 1px, transparent 1px 19px), #eacba0;
+  color: #773723;
+  font: 500 5cqh var(--font-mincho), serif;
+  letter-spacing: .32em;
+  writing-mode: vertical-rl;
+  transform: perspective(920px) rotateX(9deg) rotateY(calc(-17deg + var(--x,0) * 10deg)) rotateZ(-4deg);
+  transform-origin: left;
+  box-shadow: inset 8px 0 20px #6d462c7a, -4px 6px 18px #0a05074a;
+  animation: turn 1s ease-out;
+}
+@keyframes turn { from { transform: perspective(920px) rotateY(-105deg); } }
+.stage[data-scene=bar-wiki] .set { inset: -13% -7% -20% -57%; }
+.stage[data-scene=bar-wiki] img { object-position: 95% center; }
+.radar {
+  --depth: -22px;
+  aspect-ratio: 1;
+  height: 72%;
+  inset: 14% 12% auto auto;
+  border-radius: 50%;
+  border: 1px solid #8ad7fe8c;
+  background: repeating-radial-gradient(circle, transparent 0 8cqh, #9cecff80 8.1cqh 8.3cqh);
+}
+.radar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(transparent 70%, #55bfff60 99%, transparent);
+  animation: spin 6s linear infinite;
+}
+.radar i { position: absolute; border-radius: 50%; width: 2%; aspect-ratio: 1; background: #adefff; box-shadow: 0 0 8px 2px #48cdff; }
+.radar i:nth-child(1) { left: 34%; top: 42%; }
+.radar i:nth-child(2) { left: 78%; top: 59%; }
+.radar i:nth-child(3) { left: 26%; top: 73%; }
+.stage[data-scene=lifeline] .set { inset: -10% -71% -14% 12%; rotate: 5deg; }
+.stage[data-scene=lifeline] .set img { object-position: left; }
+.dial {
+  inset: -23% -10% auto auto;
+  border: 1px solid #ffedbe;
+  background: repeating-conic-gradient(#f6efd2 0 1deg, transparent 1deg 6deg);
+  mask-image: radial-gradient(#000 0 1%, transparent 2% 58%, #000 59%);
+}
+.chat {
+  --depth: -28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7%;
+  top: 18%;
+  left: 62%;
+  width: 17%;
+  height: 22%;
+  border-radius: 24px 24px 24px 0;
+  background-color: #5766ee;
+  box-shadow: 8px 8px #0a0c1d9a;
+}
+.chat i { width: 11%; aspect-ratio: 1; border-radius: 50%; background-color: white; animation: type 1.2s ease-in-out infinite; }
+.chat i + i { animation-delay: .2s; }
+.chat i:last-child { animation-delay: .4s; }
+@keyframes type { 0%, 50%, 100% { translate: 0 0; } 25% { translate: 0 -6px; } }
+
+@media (min-width: 721px) and (max-width: 1150px) {
+  .stage::after { background: linear-gradient(90deg, var(--back), #101c2bda 24%, transparent 49%); }
+  .spirit { height: min(76%, 54cqw); left: 27%; }
+}
+@media (max-width: 720px) {
+  .stage { inset: 0 0 auto; aspect-ratio: 1.75; }
+  .stage::after { background: linear-gradient(transparent 72%, var(--back)); }
+  .walk { left: 30%; bottom: 15%; }
+  .inkpot { right: 9%; }
+  .spirit { left: 20%; }
+  .stage[data-scene=wiki] .set { left: 5%; }
+  .stage[data-scene=lifeline] .set { left: -3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage, .stage *, .stage *::before { animation: none; transition: none; }
+}
