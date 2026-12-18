@@ -317,10 +317,11 @@ export function SpaceShell({
             <AboutStage dict={dict} />
           </Slide>
 
-          {dict.works.items.map((item) => (
+          {dict.works.items.map((item, i) => (
             <Slide key={item.id} id={`work-${item.id}`}>
               <WorkSlide
                 item={item}
+                first={i === 0}
                 onHover={onInteractiveHover}
                 onClick={onInteractiveClick}
               />
@@ -468,15 +469,19 @@ function AboutStage({ dict }: { dict: SpaceDict }) {
 
 function WorkSlide({
   item,
+  first,
   onHover,
   onClick,
 }: {
   item: SpaceDict["works"]["items"][number];
+  first: boolean;
   onHover: () => void;
   onClick: () => void;
 }) {
+  // Static pages under public/ (the games) have no React route, so skip client navigation.
+  const Anchor = item.staticPage ? "a" : Link;
   return (
-    <Link
+    <Anchor
       href={item.href}
       className="space-work-slide"
       onMouseEnter={onHover}
@@ -495,7 +500,7 @@ function WorkSlide({
           unoptimized={
             item.image.endsWith(".gif") || item.image.endsWith(".png")
           }
-          priority={item.id === "chill"}
+          priority={first}
         />
         <span className="space-work-slide-shade" aria-hidden />
       </span>
@@ -505,7 +510,7 @@ function WorkSlide({
         <span className="space-work-period">{item.period}</span>
         <span className="space-work-concept">{item.concept}</span>
       </span>
-    </Link>
+    </Anchor>
   );
 }
 
