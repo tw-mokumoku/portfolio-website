@@ -29,7 +29,9 @@ const shouldSkipLocale = (pathname: string): boolean => {
     pathname.startsWith("/goikenbako") ||
     pathname.startsWith("/chill") ||
     pathname.startsWith("/kawaii") ||
-    pathname.startsWith("/lifeline")
+    pathname.startsWith("/lifeline") ||
+    pathname.startsWith("/kageeshi") ||
+    pathname.startsWith("/bokushu")
   ) {
     return true;
   }
