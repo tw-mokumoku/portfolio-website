@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<base href="/bokushu/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>墨守絵巻</title>
+<style>
+  * { box-sizing: border-box; scrollbar-width: none; }
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; color: #2a221c; user-select: none; }
+  #wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  canvas { display: block; touch-action: none; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; align-items: flex-end; justify-content: center;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); pointer-events: none;
+    background: linear-gradient(transparent, #1b171499 40%); }
+  #grind, #cannon { pointer-events: auto; width: 108px; height: 108px; border-radius: 50%; border: 0; cursor: pointer; font: inherit; flex: none; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; color: #fff4dc; text-shadow: 0 2px 0 #000; }
+  #grind { background: radial-gradient(circle at 40% 30%, #3a2e26, #0f0b09); box-shadow: 0 0 0 3px #e8c46a, 0 0 0 7px #120d0a, 0 6px 12px #000a; }
+  #grind b { font-size: 22px; } #grind small { font-size: 12px; font-weight: 700; }
+  #grind.off { filter: grayscale(.6) brightness(.75); }
+  #grind::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(#e8c46a var(--p, 0%), transparent 0); -webkit-mask: radial-gradient(circle, transparent 56px, #000 57px); pointer-events: none; }
+  #grind b, #grind small { pointer-events: none; }
+  #cannon { --p: 0%; font-size: 18px; font-weight: 900; letter-spacing: .1em;
+    background: radial-gradient(circle, #1b1410 56%, transparent 57%), conic-gradient(#e0503e var(--p), #2a211b 0);
+    box-shadow: 0 0 0 3px #e8c46a, 0 0 0 7px #120d0a, 0 6px 12px #000a; }
+  #cannon::before { content: ''; position: absolute; inset: 18px; background: url(assets/img/nav-units.webp) center / contain no-repeat; opacity: .55; }
+  #cannon.ready { animation: pulse 1s infinite; } #cannon.ready::before { opacity: 1; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 3px #ffe08a, 0 0 0 7px #120d0a, 0 0 30px #e0503e; } }
+  #cards { pointer-events: auto; display: grid; grid-template-columns: repeat(5, 88px); gap: 6px; padding: 8px; border-radius: 8px;
+    background: linear-gradient(#2a211bee, #120d0aee); box-shadow: inset 0 0 0 1.5px #b8902c, 0 6px 14px #000a; }
+  .card { position: relative; width: 88px; height: 66px; border: 0; padding: 0; cursor: pointer; border-radius: 5px;
+    background: #e4d6b8; box-shadow: inset 0 0 0 2px #e8c46a; overflow: hidden; font: inherit; color: inherit; }
+  .card.empty { background: #ffffff0a; box-shadow: inset 0 0 0 2px #e8c46a33; cursor: default; }
+  .card canvas { position: absolute; left: 0; top: 0; width: 88px; height: 66px; }
+  .card .n { display: none; }
+  .card .c { position: absolute; right: 4px; bottom: 6px; font-size: 13px; font-weight: 900; color: #fff4dc; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+  .card .cd { position: absolute; left: 0; bottom: 0; height: 5px !important; width: var(--cd, 0%); background: linear-gradient(90deg, #e8c46a, #fff1b8); pointer-events: none; }
+  .card.off { filter: grayscale(1) brightness(.55); }
+  .card:active { transform: translateY(1px); }
+  #hudtop { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; align-items: center; padding: 6px 22px; border-radius: 22px; background: linear-gradient(#120d0acc, #2a211bcc); box-shadow: inset 0 0 0 1.5px #b8902c; }
+  #money { position: static; color: #efe5cf; font-size: 22px; font-weight: 700; text-shadow: 0 0 3px #000, 0 0 8px #000; }
+  #stname { position: static; color: #efe5cf; font-size: 16px; font-weight: 700; text-shadow: 0 0 3px #000, 0 0 8px #000; }
+  button.b { font: inherit; font-size: 12px; border: 0; padding: 5px 8px; border-radius: 3px; cursor: pointer;
+    background: #2a221c; color: #efe5cf; }
+  button.b:disabled { opacity: .4; cursor: default; }
+  #top { position: absolute; top: 12px; right: 14px; display: flex; gap: 6px; align-items: center; }
+  #top label { font-size: 12px; color: #efe5cf; background: #2a221caa; padding: 5px 8px; border-radius: 3px; cursor: pointer; }
+  #bgc { position: absolute; inset: 0; width: 100vw; height: 100vh; object-fit: cover; }
+  #wipe { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; display: block; }
+  #scr-battle { position: absolute; inset: 0; background: #1b1714; }
+  #rotate { display: none; position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 40; background: #120d0ae6; color: #fff4dc; padding: 8px 16px;
+    border-radius: 20px; font-size: 13px; box-shadow: inset 0 0 0 1px #b8902c; pointer-events: none; }
+  @media (orientation: portrait) { body.in-battle #rotate { display: block; } }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="bgc" width="1280" height="720"></canvas>
+<div id="screens"></div>
+<div id="scr-battle" class="hide">
+  <div id="wrap"><canvas id="cv"></canvas></div>
+  <div id="top"><span id="spd" class="hide">早筆札　×2</span></div>
+  <div id="hudtop"><div id="stname"></div><div id="money">墨 <span id="inkv">0 / 0</span></div></div>
+  <div id="bar">
+    <button id="grind"></button>
+    <div id="cards"></div>
+    <button id="cannon">大筆</button>
+  </div>
+</div>
+<div id="rotate">端末を横向きにすると、戦場が広く見えます</div>
+<canvas id="wipe"></canvas>
+<script src="js/rigs.js"></script>
+<script src="js/frames.js"></script>
+<script src="js/game.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
