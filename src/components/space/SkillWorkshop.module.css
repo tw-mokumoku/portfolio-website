@@ -1,0 +1,274 @@
+.workshop {
+  --gold: #f0bc76;
+  --brass: #b58c58;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7%;
+  align-items: start;
+  margin-top: clamp(32px, 4vw, 62px);
+}
+
+.library {
+  position: absolute;
+  pointer-events: none;
+}
+
+.bench {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+/* Warm the surrounding air once the flame returns to the paper shade. */
+.bench::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 52px -20%;
+  background: radial-gradient(ellipse 36% 45% at 41.67% 50%, #ffe28e99, #ef772949 48%, transparent);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .35s ease-out;
+}
+
+.bench[data-assembled="true"]::before {
+  opacity: 1;
+  transition: opacity .7s .25s ease-in;
+}
+
+.diagram {
+  aspect-ratio: 600 / 540;
+  position: relative;
+  background: radial-gradient(ellipse 34% 50% at 30% 50%, #f786243b, transparent);
+}
+
+.diagram::before {
+  content: "";
+  position: absolute;
+  inset: 5% 0;
+  z-index: -1;
+  background: radial-gradient(#debc8a44 .7px, transparent 1px) center / 3.45cqi 3.45cqi;
+  mask-image: radial-gradient(ellipse 52% 59% at 32% 50%, #000 54%, transparent);
+}
+
+.diagram::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4% 70% 4% auto;
+  border-left: 1px dashed #dcb37d42;
+}
+
+.diagram button {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: var(--mute);
+  touch-action: manipulation;
+  scroll-margin-top: calc(var(--header) + 8px);
+}
+
+.diagram button svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.piece {
+  opacity: .8;
+  transition: transform .65s cubic-bezier(.25,.85,.26,1), opacity .35s;
+}
+
+.pin {
+  color: var(--brass);
+  opacity: .55;
+  transition: opacity .25s;
+}
+
+.label {
+  display: flex;
+  border-bottom: 1px solid transparent;
+  gap: 2.2cqi;
+  align-items: center;
+  font-size: clamp(.78rem, 3.4cqi, 1.09rem);
+  letter-spacing: .015em;
+  margin-left: 62%;
+  text-align: left;
+}
+
+.label span {
+  color: var(--brass);
+  font-size: .8em;
+  letter-spacing: .05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagram button:is(:hover, [aria-selected="true"]) {
+  color: var(--gold);
+}
+.diagram button:is(:hover, [aria-selected="true"]) .piece,
+.bench[data-assembled="true"] .piece {
+  opacity: 1;
+}
+
+.diagram button:is(:hover, [aria-selected="true"]) .pin {
+  opacity: 1;
+  color: var(--red);
+}
+
+.diagram button[aria-selected="true"] .label span { color: var(--red); }
+.diagram button[aria-selected="true"] .label {
+  border-color: #f0bc7677;
+}
+
+@media (hover: hover) {
+  .diagram button:hover .piece { transform: translateY(-6px); }
+}
+
+.flame {
+  transform-origin: 180px 394px;
+  animation: flicker 1.25s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0% { transform: skewX(-6deg) scaleY(.89); }
+  33% { transform: skewX(3deg) scaleY(1.03); }
+  66% { transform: skewX(-3deg) scaleY(.95); }
+  100% { transform: skewX(7deg); }
+}
+
+.assemble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  margin-top: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  gap: .8em;
+  color: var(--gold);
+}
+
+.assemble:hover { color: var(--paper); }
+.bench[data-assembled="true"] .diagram button:nth-child(3) { z-index: 1; }
+.bench[data-assembled="true"] .diagram .pin,
+.bench[data-assembled="true"] .diagram::after { opacity: 0; }
+.bench[data-assembled="true"] .diagram button { pointer-events: none; }
+.bench[data-assembled="true"] .label { pointer-events: auto; }
+.bench[data-assembled="true"] .assemble {
+  position: absolute;
+  inset: 0 40% 0 0;
+  z-index: 2;
+  align-items: flex-end;
+  padding-bottom: 12px;
+  margin: 0;
+}
+.bench[data-assembled="true"] { padding-bottom: 52px; }
+.bench[data-assembled="true"] .assemble svg { margin-bottom: 3px; }
+
+.index { padding-top: 4%; }
+.index [role="tabpanel"] { scroll-margin-top: calc(var(--header) + 8px); }
+.heading {
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: auto max-content;
+  align-items: baseline;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+}
+.heading h3 {
+  font: 400 clamp(32px, 3.4vw, 52px)/1.15 var(--serif);
+}
+.heading span {
+  font-size: .8rem;
+  letter-spacing: .1em;
+  color: var(--mute);
+}
+.heading span:first-child {
+  grid-column: 1 / -1;
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+
+.index ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+.index li {
+  display: flex;
+  align-items: center;
+  min-height: clamp(36px, 3vw, 46px);
+  gap: .75em;
+  color: #e3e6e8;
+  line-height: 1.4;
+  font-size: clamp(13px, 1.08vw, 16px);
+}
+.index img, .monogram {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  object-fit: contain;
+  border-radius: 3px;
+  background-color: #fcf3e6;
+}
+.index img:is([src*="eas-logo"], [src*="vercel-logo"], [src*="cursor-logo"], [src*="React-logo"]) {
+  background-color: #26384b;
+}
+.monogram {
+  padding: 0;
+  font: 500 10px/1 var(--serif);
+  white-space: nowrap;
+  color: var(--gold);
+  border: 1px solid #eab47160;
+  background: transparent;
+}
+
+.index > div:not([hidden]) {
+  animation: enter .4s ease-out;
+}
+@keyframes enter {
+  from { transform: translateY(8px); opacity: .35; }
+}
+
+@media (max-width: 1000px) {
+  .workshop { gap: 4%; }
+  .index { padding-top: 0; }
+}
+@media (max-width: 820px) {
+  .workshop {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .bench { max-width: 460px; margin: 0 auto; }
+  .heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .heading span { font-size: 11px; letter-spacing: .04em; }
+  .heading h3 { font-size: clamp(25px, 5.2vw, 34px); }
+  .heading span:first-child { margin-bottom: 0; }
+  .index ul { gap: 6px 10px; }
+  .index li { font-size: 12px; gap: .55em; }
+}
+@container (max-width: 346px) {
+  .label { font-size: .73rem; gap: 1.7cqi; }
+  .label span { font-size: .76em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram button:hover .piece { transform: none; }
+  .index > div:not([hidden]), .flame { animation: none; }
+  .piece, .pin, .bench[data-assembled]::before { transition: none; }
+}

@@ -7,7 +7,7 @@ let lastSnapAt = 0;
 let unlockChain: Promise<void> | null = null;
 
 function getCtx() {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined" || !window.AudioContext) return null;
   if (!ctx) ctx = new AudioContext();
   return ctx;
 }
@@ -86,3 +86,40 @@ export function playSfx(kind: SfxKind, enabled: boolean) {
 export const MK_SPOTIFY_PLAYLIST_ID = "3nn7gH8cUuGARPp4irtpkf";
 export const MK_SPOTIFY_URI = `spotify:playlist:${MK_SPOTIFY_PLAYLIST_ID}`;
 export const MK_SPOTIFY_EMBED = `https://open.spotify.com/embed/playlist/${MK_SPOTIFY_PLAYLIST_ID}?utm_source=generator&theme=0`;
+
+// Each scene has a small motif. Playback starts inside an explicit interaction.
+let cuesEnabled = true;
+export function enableCues(value: boolean) {
+  cuesEnabled = value;
+}
+const motifs: Record<string, number[]> = {
+  bokushu: [196, 293.66, 392],
+  kageeshi: [659.26, 493.88, 739.99],
+  chill: [220, 329.63, 415.3, 493.88],
+  kawaii: [587.33, 880, 987.77, 1174.66],
+  moon: [659.26, 987.77],
+  cat: [440, 554.37, 659.26],
+  dial: [224],
+};
+
+export function stageCue(id: string) {
+  if (!cuesEnabled) return;
+  const c = getCtx();
+  if (!c) return;
+  void unlockAudio();
+  const click = id === "dial";
+  const duration = click ? 0.06 : 0.78;
+  (motifs[id] ?? [293.66, 440]).forEach((hz, index) => {
+    const t = c.currentTime + index * 0.092;
+    const voice = c.createOscillator();
+    voice.frequency.value = hz;
+    voice.type = click ? "triangle" : "sine";
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(click ? 0.03 : 0.044, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    voice.connect(gain).connect(c.destination);
+    voice.start(t);
+    voice.stop(t + duration);
+  });
+}

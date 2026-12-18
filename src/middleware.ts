@@ -43,6 +43,7 @@ const shouldSkipLocale = (pathname: string): boolean => {
     pathname.endsWith(".jpeg") ||
     pathname.endsWith(".png") ||
     pathname.endsWith(".gif") ||
+    pathname.endsWith(".glb") ||
     pathname.endsWith(".webp") ||
     pathname.endsWith(".html") ||
     pathname.endsWith(".mp3")

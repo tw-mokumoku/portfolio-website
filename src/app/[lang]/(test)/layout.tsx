@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Sora } from "next/font/google";
+import { Fraunces, Shippori_Mincho, Sora } from "next/font/google";
 import "@/app/globals.css";
 import "./space.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -15,6 +15,13 @@ const spaceDisplay = Fraunces({
   subsets: ["latin"],
 });
 
+const mincho = Shippori_Mincho({
+  variable: "--font-mincho",
+  weight: "500",
+  preload: false,
+  adjustFontFallback: false,
+});
+
 export async function generateMetadata({
   params,
 }: {
@@ -23,6 +30,7 @@ export async function generateMetadata({
   const lang = langFilter((await params).lang);
   const isJa = lang === "ja";
   return {
+    metadataBase: new URL("https://mk-mokumoku.fyi"),
     title: "mk-mokumoku",
     description: isJa
       ? "mk-mokumoku のポートフォリオ"
@@ -35,7 +43,7 @@ export async function generateMetadata({
       "ポートフォリオ",
     ],
     openGraph: {
-      images: "/hoodCat.png",
+      images: "/space/moonlit-valley.webp",
       locale: isJa ? "ja_JP" : "en_US",
     },
   };
@@ -54,7 +62,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} suppressHydrationWarning>
       <body
-        className={`${spaceUi.variable} ${spaceDisplay.variable} antialiased space-body`}
+        className={`${spaceUi.variable} ${spaceDisplay.variable} ${mincho.variable} antialiased space-body`}
         suppressHydrationWarning
       >
         <ThemeProvider
@@ -64,7 +72,7 @@ export default async function RootLayout({
           forcedTheme="dark"
           disableTransitionOnChange
         >
-          {/* Legacy parallel header slot kept empty for the lounge. */}
+          {/* The portfolio header lives in SpaceShell. */}
           <div className="hidden" aria-hidden>
             {header}
           </div>

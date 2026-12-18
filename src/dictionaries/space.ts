@@ -6,13 +6,15 @@ export type SpacePanelId =
   | "path"
   | "connect";
 
+export type WorkCategory = "games" | "music" | "web";
+
 export type SpaceDict = {
   brand: string;
   langSwitch: { ja: string; en: string };
   nav: Record<SpacePanelId, { label: string; short: string }>;
   presence: {
     name: string;
-    aka: string;
+    reading: string;
     role: string;
     line: string;
     ctaWorks: string;
@@ -22,16 +24,16 @@ export type SpaceDict = {
     paras: string[];
   };
   works: {
+    filters: Record<"all" | WorkCategory, string>;
     items: {
       id: string;
+      category: WorkCategory;
       title: string;
       period: string;
       concept: string;
       href: string;
       image: string;
       external?: boolean;
-      /** Plain HTML under public/ (no React route): link with a full page load. */
-      staticPage?: boolean;
     }[];
   };
   skills: {
@@ -51,7 +53,6 @@ export type SpaceDict = {
     }[];
   };
   connect: {
-    title: string;
     links: {
       label: string;
       href: string;
@@ -168,66 +169,70 @@ export const spaceJa: SpaceDict = {
   brand: "mk-mokumoku",
   langSwitch: { ja: "日本語", en: "English" },
   nav: {
-    presence: { label: "Presence", short: "在" },
-    about: { label: "About", short: "私" },
-    works: { label: "Works", short: "作" },
-    skills: { label: "Skills", short: "技" },
-    path: { label: "Path", short: "道" },
-    connect: { label: "Connect", short: "繋" },
+    presence: { label: "Home", short: "ホーム" },
+    about: { label: "About", short: "自己紹介" },
+    works: { label: "Works", short: "作品集" },
+    skills: { label: "Skills", short: "技術" },
+    path: { label: "Path", short: "経歴" },
+    connect: { label: "Connect", short: "連絡先" },
   },
   presence: {
     name: "渡邊 琢資",
-    aka: "mk-mokumoku",
-    role: "Web / Full-stack",
-    line: "組み立てることが好きだった幼少期から、いまの画面まで。",
-    ctaWorks: "Works",
-    ctaConnect: "Connect",
+    reading: "Takushi Watanabe",
+    role: "Full-Stack Engineer",
+    line: "Webサービスやゲーム、音楽を聴いて\nひと息つける場所をつくっています。",
+    ctaWorks: "作品を見る",
+    ctaConnect: "連絡する",
   },
   about: {
     paras: [
-      "渡邊琢資（mk-mokumoku）。ゲーム制作の専門学校からプログラミングへ。ソフトウェア・アプリを経て、いまはWeb開発。",
-      "一人でサービスを立ち上げた経験がある。構築、API、DB、SEO、マネタイズまで通した。",
-      "見た目だけでなく、ストレスの少ないインターフェースを大切にしている。",
+      "子どもの頃から、ものを組み立てるのが好きでした。ゲーム制作の専門学校でプログラミングに出会い、ソフトウェアやアプリの開発を経て、今はWebを中心に活動しています。",
+      "個人でサービスを立ち上げたときは、画面づくりからAPIやデータベースの設計、SEO、収益化まで一人で手がけました。",
+      "画面をつくるときは、見た目の美しさと、迷わず気持ちよく使えることの両方を大切にしています。",
     ],
   },
   works: {
+    filters: { all: "すべて", games: "ゲーム", music: "音楽", web: "Web・アプリ" },
     items: [
       {
         id: "bokushu",
+        category: "games",
         title: "墨守絵巻",
         period: "2026 –",
         concept: "墨絵の世界で拠点を守り合うレーンバトル。負けても学びが残り、少しずつ押し返せるようになる。",
         href: "/bokushu",
         image: "/space/bokushu.webp",
-        staticPage: true,
       },
       {
         id: "kageeshi",
+        category: "games",
         title: "影絵師",
         period: "2026 –",
         concept: "灯籠の庭で影を育てて合成し、ボスに挑むブラウザゲーム。",
         href: "/kageeshi",
         image: "/space/kageeshi.webp",
-        staticPage: true,
       },
       {
         id: "chill",
+        category: "music",
         title: "MK Chill",
         period: "2024 –",
         concept: "集中とリラックスのための Lo-fi ミュージック空間。",
         href: "/chill",
-        image: "/music/chill/gif/chillhop_radio/mario_room.gif",
+        image: "/space/chill.webp",
       },
       {
         id: "kawaii",
+        category: "music",
         title: "MK Kawaii",
         period: "2024 –",
         concept: "かわいいムードのミュージック空間。雰囲気ごとに曲とビジュアルが切り替わる。",
         href: "/kawaii",
-        image: "/music/kawaii/gif/kawaii_category.gif",
+        image: "/space/kawaii.webp",
       },
       {
         id: "wiki",
+        category: "web",
         title: "wiki.mk-mokumoku.fyi",
         period: "2026 –",
         concept: "学んだこと・知識を Markdown で積む個人Wiki。",
@@ -237,6 +242,7 @@ export const spaceJa: SpaceDict = {
       },
       {
         id: "bar-wiki",
+        category: "web",
         title: "Beyond All Reason Wiki",
         period: "2025 –",
         concept: "BAR 向けのユニット／戦略／ビルドプランナー。キャンバスで作戦を組める。",
@@ -246,6 +252,7 @@ export const spaceJa: SpaceDict = {
       },
       {
         id: "lifeline",
+        category: "web",
         title: "Lifeline",
         period: "2024",
         concept: "集中習慣で「できる」を増やすアプリ。",
@@ -255,11 +262,12 @@ export const spaceJa: SpaceDict = {
       },
       {
         id: "portfolio1",
+        category: "web",
         title: "Discord board",
         period: "初期",
         concept: "公開実験としての Discord サーバー掲示板。",
         href: "https://github.com/tw-mokumoku/portfolio1",
-        image: "/music/chill/gif/chillhop_radio/windy_room_cat.gif",
+        image: "/space/board.webp",
         external: true,
       },
     ],
@@ -313,7 +321,6 @@ export const spaceJa: SpaceDict = {
     ],
   },
   connect: {
-    title: "繋ぐ",
     links: [
       {
         label: "GitHub",
@@ -380,66 +387,70 @@ export const spaceEn: SpaceDict = {
   brand: "mk-mokumoku",
   langSwitch: { ja: "日本語", en: "English" },
   nav: {
-    presence: { label: "Presence", short: "P" },
-    about: { label: "About", short: "A" },
-    works: { label: "Works", short: "W" },
-    skills: { label: "Skills", short: "S" },
-    path: { label: "Path", short: "H" },
-    connect: { label: "Connect", short: "C" },
+    presence: { label: "Home", short: "ホーム" },
+    about: { label: "About", short: "自己紹介" },
+    works: { label: "Works", short: "作品集" },
+    skills: { label: "Skills", short: "技術" },
+    path: { label: "Path", short: "経歴" },
+    connect: { label: "Connect", short: "連絡先" },
   },
   presence: {
     name: "Takushi Watanabe",
-    aka: "mk-mokumoku",
-    role: "Web / Full-stack",
-    line: "From a childhood of assembling things — to these screens.",
-    ctaWorks: "Works",
-    ctaConnect: "Connect",
+    reading: "渡邊 琢資",
+    role: "Full-Stack Engineer",
+    line: "I build web apps, browser games, and quiet spaces to listen to music.",
+    ctaWorks: "View work",
+    ctaConnect: "Get in touch",
   },
   about: {
     paras: [
-      "Takushi Watanabe (mk-mokumoku). From a game-dev school into programming, through software and apps, now web.",
-      "I've launched services alone — build, API, DB, SEO, monetization.",
-      "I care about interfaces that stay calm to use, not only look good.",
+      "I’ve loved putting things together since I was a kid. I learned to code at a game development school, worked on software and mobile apps, and now focus on the web.",
+      "I’ve built and launched a service on my own, from designing the interface, APIs, and database to working out how people would find it and how it could earn money.",
+      "I care about how an interface looks and how easy it is to find your way around.",
     ],
   },
   works: {
+    filters: { all: "All", games: "Games", music: "Music", web: "Web & Apps" },
     items: [
       {
         id: "bokushu",
+        category: "games",
         title: "Bokushu Emaki",
         period: "2026 –",
         concept: "A two-base lane battler painted in sumi-e. Losses still teach you something, and you push a little further each run.",
         href: "/bokushu",
         image: "/space/bokushu.webp",
-        staticPage: true,
       },
       {
         id: "kageeshi",
+        category: "games",
         title: "Kageeshi",
         period: "2026 –",
         concept: "A browser game: grow shadows in a lantern garden, fuse them, and send them against bosses.",
         href: "/kageeshi",
         image: "/space/kageeshi.webp",
-        staticPage: true,
       },
       {
         id: "chill",
+        category: "music",
         title: "MK Chill",
         period: "2024 –",
         concept: "A Lo-fi music space for focus and ease.",
         href: "/chill",
-        image: "/music/chill/gif/chillhop_radio/mario_room.gif",
+        image: "/space/chill.webp",
       },
       {
         id: "kawaii",
+        category: "music",
         title: "MK Kawaii",
         period: "2024 –",
         concept: "A kawaii music room — moods switch tracks and visuals.",
         href: "/kawaii",
-        image: "/music/kawaii/gif/kawaii_category.gif",
+        image: "/space/kawaii.webp",
       },
       {
         id: "wiki",
+        category: "web",
         title: "wiki.mk-mokumoku.fyi",
         period: "2026 –",
         concept: "A personal wiki of notes in Markdown.",
@@ -449,6 +460,7 @@ export const spaceEn: SpaceDict = {
       },
       {
         id: "bar-wiki",
+        category: "web",
         title: "Beyond All Reason Wiki",
         period: "2025 –",
         concept: "Units, strategies, and a canvas build planner for BAR.",
@@ -458,6 +470,7 @@ export const spaceEn: SpaceDict = {
       },
       {
         id: "lifeline",
+        category: "web",
         title: "Lifeline",
         period: "2024",
         concept: "Focus habits that grow what you can do.",
@@ -467,11 +480,12 @@ export const spaceEn: SpaceDict = {
       },
       {
         id: "portfolio1",
+        category: "web",
         title: "Discord board",
         period: "Early",
         concept: "An early public Discord bulletin-board experiment.",
         href: "https://github.com/tw-mokumoku/portfolio1",
-        image: "/music/chill/gif/chillhop_radio/windy_room_cat.gif",
+        image: "/space/board.webp",
         external: true,
       },
     ],
@@ -525,7 +539,6 @@ export const spaceEn: SpaceDict = {
     ],
   },
   connect: {
-    title: "Connect",
     links: [
       {
         label: "GitHub",

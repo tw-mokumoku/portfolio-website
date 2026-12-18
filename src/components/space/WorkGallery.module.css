@@ -1,0 +1,172 @@
+.gallery {
+  --back: #101c2b;
+  --brass: #efc086;
+}
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 2.4vw, 38px);
+  min-height: clamp(354px, 32vw, 480px);
+  padding: 38px 4.5%;
+  background: var(--back);
+  box-shadow: 0 10px 44px #0003;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #efc08659;
+  pointer-events: none;
+}
+.copy, .controls { position: relative; width: 43%; }
+.copy h3 {
+  margin: 20px 0 14px;
+  font: 500 clamp(36px, 4vw, 64px)/1.17 var(--serif);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.copy h3.long { font-size: clamp(23px, 2.5vw, 40px); }
+.info {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: clamp(11px, .9vw, 14px);
+  color: var(--brass);
+  letter-spacing: .075em;
+}
+.info span:first-child {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45em;
+  font-size: 1.13em;
+  letter-spacing: .12em;
+}
+.info span:first-child::after {
+  content: "";
+  width: clamp(12px, 2vw, 32px);
+  height: 1px;
+  margin-left: .35em;
+  align-self: center;
+  background: #efc08687;
+}
+.info small, .info span:last-child { color: var(--mute); }
+.concept {
+  max-width: 40ch;
+  font-size: clamp(14px, 1.05vw, 16px);
+  color: #d5dce2;
+  line-height: 1.85;
+  letter-spacing: .025em;
+  text-wrap: pretty;
+}
+.controls { display: flex; align-items: center; gap: 10px; }
+.visit, .controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+}
+.visit {
+  min-width: 122px;
+  margin-right: 10px;
+  padding-inline: 20px;
+  gap: 10px;
+  color: var(--ink);
+  background: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .045em;
+  border-radius: 2px;
+}
+.visit:hover { background: #ffab8c; }
+.controls button {
+  width: 46px;
+  border: 1px solid #efc08682;
+  border-radius: 50%;
+  color: var(--brass);
+}
+.controls button:hover { background: var(--brass); color: var(--ink); }
+.programme {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 7 * var(--gap)) / 8);
+  --gap: clamp(10px, 1.08vw, 18px);
+  gap: var(--gap);
+  margin-top: 24px;
+  overflow-x: auto;
+  scrollbar-color: #d8a06e66 transparent;
+  scrollbar-width: thin;
+}
+.programme button {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  background: var(--back);
+}
+.programme button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff30;
+  background: linear-gradient(150deg, #05101caa, transparent 50%);
+}
+.programme img {
+  object-fit: cover;
+  opacity: .68;
+  transition: scale .45s, opacity .35s;
+}
+.programme button:hover img { scale: 1.065; }
+.programme button:is([aria-pressed=true], :hover) img { opacity: 1; }
+.programme button[aria-pressed=true]::after { border: 2px solid var(--red); }
+.programme button span {
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  z-index: 1;
+  color: var(--paper);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.programme a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3px;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--mute);
+  font-size: clamp(12px, .94vw, 14px);
+  line-height: 1.45;
+}
+.programme svg { flex: none; margin-top: 2px; }
+.programme button[aria-pressed=true] + a { color: var(--red); }
+.programme a:hover { color: var(--paper); }
+.programme :is(a, button):focus-visible { outline-offset: -3px; }
+
+@media (max-width: 1150px) {
+  .programme { grid-auto-columns: 132px; }
+  .copy, .controls { width: 45%; }
+  .copy h3 { font-size: clamp(30px, 3.6vw, 42px); }
+  .info { gap: .7em; }
+  .concept { line-height: 1.72; }
+}
+@media (max-width: 720px) {
+  .frame { padding: 57% 6% 30px; gap: 20px; }
+  .copy, .controls { width: 100%; }
+  .copy h3 { margin: 12px 0; font-size: clamp(30px, 7vw, 40px); }
+  .copy h3.long { font-size: clamp(21px, 5.25vw, 30px); }
+  .concept { max-width: none; min-height: 3.44em; font-size: 13px; }
+  .visit { margin-right: auto; min-width: 105px; padding-inline: 12px; }
+  .programme { margin-top: 16px; grid-auto-columns: clamp(114px, 34%, 150px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .programme img { transition: none; }
+  .programme button:hover img { scale: none; }
+}
