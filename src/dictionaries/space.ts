@@ -30,6 +30,8 @@ export type SpaceDict = {
       href: string;
       image: string;
       external?: boolean;
+      /** Plain HTML under public/ (no React route): link with a full page load. */
+      staticPage?: boolean;
     }[];
   };
   skills: {
@@ -190,6 +192,24 @@ export const spaceJa: SpaceDict = {
   },
   works: {
     items: [
+      {
+        id: "bokushu",
+        title: "墨守絵巻",
+        period: "2026 –",
+        concept: "墨絵の世界で拠点を守り合うレーンバトル。負けても学びが残り、少しずつ押し返せるようになる。",
+        href: "/bokushu",
+        image: "/space/bokushu.webp",
+        staticPage: true,
+      },
+      {
+        id: "kageeshi",
+        title: "影絵師",
+        period: "2026 –",
+        concept: "灯籠の庭で影を育てて合成し、ボスに挑むブラウザゲーム。",
+        href: "/kageeshi",
+        image: "/space/kageeshi.webp",
+        staticPage: true,
+      },
       {
         id: "chill",
         title: "MK Chill",
@@ -384,6 +404,24 @@ export const spaceEn: SpaceDict = {
   },
   works: {
     items: [
+      {
+        id: "bokushu",
+        title: "Bokushu Emaki",
+        period: "2026 –",
+        concept: "A two-base lane battler painted in sumi-e. Losses still teach you something, and you push a little further each run.",
+        href: "/bokushu",
+        image: "/space/bokushu.webp",
+        staticPage: true,
+      },
+      {
+        id: "kageeshi",
+        title: "Kageeshi",
+        period: "2026 –",
+        concept: "A browser game: grow shadows in a lantern garden, fuse them, and send them against bosses.",
+        href: "/kageeshi",
+        image: "/space/kageeshi.webp",
+        staticPage: true,
+      },
       {
         id: "chill",
         title: "MK Chill",
