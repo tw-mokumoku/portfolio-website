@@ -6,7 +6,7 @@ export type SpacePanelId =
   | "path"
   | "connect";
 
-export type WorkCategory = "games" | "music" | "web";
+export type WorkCategory = "games" | "video" | "music" | "web";
 
 export type SpaceDict = {
   brand: string;
@@ -192,7 +192,7 @@ export const spaceJa: SpaceDict = {
     ],
   },
   works: {
-    filters: { all: "すべて", games: "ゲーム", music: "音楽", web: "Web・アプリ" },
+    filters: { all: "すべて", games: "ゲーム", video: "映像", music: "音楽", web: "Web・アプリ" },
     items: [
       {
         id: "bokushu",
@@ -211,6 +211,42 @@ export const spaceJa: SpaceDict = {
         concept: "灯籠の庭で影を育てて合成し、ボスに挑むブラウザゲーム。",
         href: "/kageeshi",
         image: "/space/kageeshi.webp",
+      },
+      {
+        id: "happy-talk",
+        category: "video",
+        title: "なぜ、幸せな話をすると、ひとりになるのか",
+        period: "2026",
+        concept: "楽しかった話が、なぜか盛り上がらない。実験や昔の物語から理由を探す、夜の切り絵の解説映像（23分）。",
+        href: "/films/happy-talk",
+        image: "/space/film-happy.webp",
+      },
+      {
+        id: "ai-label",
+        category: "video",
+        title: "なぜ、AIが作ったとわかると急につまらなく感じるのか",
+        period: "2026",
+        concept: "同じ作品でも「AI生成」の名札で見え方が変わる。作品と名札の心理学を描いた解説映像（16分）。",
+        href: "/films/ai-label",
+        image: "/space/film-ai.webp",
+      },
+      {
+        id: "short-sea",
+        category: "video",
+        title: "旅行の写真を見せたら、駅前の工事に負けた",
+        period: "2026",
+        concept: "楽しかった旅行の話が、駅前の工事の話に負ける。本編へつながるショート（52秒）。",
+        href: "/films/short-sea",
+        image: "/space/short-sea.webp",
+      },
+      {
+        id: "short-reply",
+        category: "video",
+        title: "悩みを打ち明けたら、完璧な返事が来た",
+        period: "2026",
+        concept: "書いたのがAIだと知ると、届いた返事は何が変わるのか。ショート（45秒）。",
+        href: "/films/short-reply",
+        image: "/space/short-reply.webp",
       },
       {
         id: "chill",
@@ -410,7 +446,7 @@ export const spaceEn: SpaceDict = {
     ],
   },
   works: {
-    filters: { all: "All", games: "Games", music: "Music", web: "Web & Apps" },
+    filters: { all: "All", games: "Games", video: "Films", music: "Music", web: "Web & Apps" },
     items: [
       {
         id: "bokushu",
@@ -429,6 +465,42 @@ export const spaceEn: SpaceDict = {
         concept: "A browser game: grow shadows in a lantern garden, fuse them, and send them against bosses.",
         href: "/kageeshi",
         image: "/space/kageeshi.webp",
+      },
+      {
+        id: "happy-talk",
+        category: "video",
+        title: "Why Do Happy Stories Leave Us Alone?",
+        period: "2026",
+        concept: "A fun story somehow falls flat. A 23-minute explainer in night cut-outs that looks for the reason in experiments and old tales (Japanese).",
+        href: "/films/happy-talk",
+        image: "/space/film-happy.webp",
+      },
+      {
+        id: "ai-label",
+        category: "video",
+        title: "Why Does Art Feel Duller Once We Know AI Made It?",
+        period: "2026",
+        concept: "The same work looks different once it wears an \"AI-generated\" label. A 16-minute explainer on works and labels (Japanese).",
+        href: "/films/ai-label",
+        image: "/space/film-ai.webp",
+      },
+      {
+        id: "short-sea",
+        category: "video",
+        title: "My Travel Photos Lost to the Roadworks",
+        period: "2026",
+        concept: "A happy travel story loses to talk about roadworks. A Short that leads into the film (52 s, Japanese).",
+        href: "/films/short-sea",
+        image: "/space/short-sea.webp",
+      },
+      {
+        id: "short-reply",
+        category: "video",
+        title: "I Shared a Worry and Got a Perfect Reply",
+        period: "2026",
+        concept: "What changes when you learn an AI wrote the reply? A Short (45 s, Japanese).",
+        href: "/films/short-reply",
+        image: "/space/short-reply.webp",
       },
       {
         id: "chill",

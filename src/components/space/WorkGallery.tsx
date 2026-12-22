@@ -35,6 +35,7 @@ export function WorkGallery({ works, lang, children }: {
   const visible = works.items.filter(item => selected === "all" || item.category === selected);
   const work = visible[index];
   const action = work.category === "games" ? (ja ? "遊ぶ" : "Play")
+    : work.category === "video" ? (ja ? "観る" : "Watch")
     : work.category === "music" ? (ja ? "聴く" : "Listen") : (ja ? "作品を見る" : "Visit");
 
   // Reveal the selected miniature without moving the page vertically.
