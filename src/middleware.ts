@@ -31,7 +31,8 @@ const shouldSkipLocale = (pathname: string): boolean => {
     pathname.startsWith("/kawaii") ||
     pathname.startsWith("/lifeline") ||
     pathname.startsWith("/kageeshi") ||
-    pathname.startsWith("/bokushu")
+    pathname.startsWith("/bokushu") ||
+    pathname.startsWith("/films")
   ) {
     return true;
   }
@@ -46,7 +47,8 @@ const shouldSkipLocale = (pathname: string): boolean => {
     pathname.endsWith(".glb") ||
     pathname.endsWith(".webp") ||
     pathname.endsWith(".html") ||
-    pathname.endsWith(".mp3")
+    pathname.endsWith(".mp3") ||
+    pathname.endsWith(".mp4")
   );
 };
 
